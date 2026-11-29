@@ -267,7 +267,8 @@ def scan_tools():
     run a plain scan. Requiring all five here would make `ready` false on
     any install that never set those up, which is not what it means.
     """
-    from ..scan import catalogue, inventory, tools as scan_tools_mod
+    from ..scan import catalogue, inventory
+    from ..scan import tools as scan_tools_mod
 
     found = inventory()
     return jsonify({

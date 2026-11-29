@@ -8,8 +8,8 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from frogscope.config import load_config
-from frogscope.db.migrate import migrate
 from frogscope.db.connection import connect
+from frogscope.db.migrate import migrate
 from frogscope.ingest import pipeline
 from frogscope.scan import executor
 
