@@ -32,8 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import options as opts
-from . import retry
-from . import tools
+from . import retry, tools
 
 # Bounded retry applied to each transient, per-tool subprocess call
 # (subfinder per-domain, naabu, dnsx/mapcidr/tlsx) — enough to ride out a
@@ -793,6 +792,11 @@ class ScanRun:
         try:
             process = subprocess.Popen(
                 argv,
+                # ProjectDiscovery binaries read stdin even when handed an
+                # input file, so an inherited pipe that never closes makes the
+                # scan hang before the first result. A cron job or a wrapper
+                # that leaves stdin open is the normal case; DEVNULL is not.
+                stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
